@@ -2988,6 +2988,10 @@ components:
         - GRID_COST
         - TAXES
         - NET_EPEX_SPOT_PRICE
+        - SPECIAL_GRID_USAGE_SURCHARGE
+        - ELECTRICITY_TAX
+        - OFFSHORE_GRID_LEVY
+        - KWKG_LEVY
 
     TariffContract:
       type: object
