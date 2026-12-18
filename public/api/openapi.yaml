@@ -624,7 +624,11 @@ paths:
                 isMainDevice:
                   type: boolean
                   default: false
-                  description: If the device is the main device in the space
+                  deprecated: true
+                  description: Deprecated; use isGatewayDevice.
+                isGatewayDevice:
+                  type: boolean
+                  description: If the device is the gateway device in the space
                 excludedFromCost:
                   type: boolean
                   default: false
@@ -655,7 +659,7 @@ paths:
       security:
         - bearerAuth: []
       summary: Get space readings
-      description: Gets readings of the main device of the space
+      description: Gets readings of the gateway device of the space
       tags:
         - Spaces
       operationId: getReadingsBySpace
@@ -667,7 +671,7 @@ paths:
             format: uuid
           required: true
           description: |
-            <span><b>spaceId</b> is a uuid of the space with a main device.The readings of a space are the readings of the main device of the space.</span>
+            <span><b>spaceId</b> is a uuid of the space with a gateway device. The readings of a space are the readings of the gateway device of the space.</span>
         - in: query
           name: startTime
           schema:
@@ -2042,6 +2046,7 @@ components:
         - name
         - deviceType
         - isMainDevice
+        - isGatewayDevice
         - createdAt
         - medium
         - imageUrl
@@ -2135,8 +2140,16 @@ components:
           x-order: 14
         isMainDeviceAllowed:
           type: boolean
+          deprecated: true
+          x-order: 15
+        isGatewayDeviceAllowed:
+          type: boolean
           x-order: 15
         isMainDevice:
+          type: boolean
+          deprecated: true
+          x-order: 16
+        isGatewayDevice:
           type: boolean
           x-order: 16
         metaData:
@@ -2268,7 +2281,6 @@ components:
       type: object
       required:
         - deviceName
-        - isMainDevice
         - deviceType
         - deviceMedium
       properties:
@@ -2277,9 +2289,16 @@ components:
           x-order: 1
         isMainDevice:
           type: boolean
+          deprecated: true
+          description: Deprecated; use isGatewayDevice.
+          x-order: 2
+        isGatewayDevice:
+          type: boolean
           description: |
-            If true, this device is set as the main device of the space.
-            The main device's readings are used for:
+            If true, this device is set as the gateway device of the space.
+            Defaults to true if neither isGatewayDevice nor the deprecated isMainDevice is provided.
+            If both are provided, isGatewayDevice takes precedence.
+            The gateway device's readings are used for:
             - Space-level energy consumption/production calculations
             - Cost calculations (unless excludedFromCost is true)
             - Dashboard overview statistics
@@ -2330,12 +2349,13 @@ components:
           x-order: 1
         isMainDevice:
           type: boolean
-          description: Is the device the main device of the space?
+          deprecated: true
+          description: Deprecated; use isGatewayDevice.
           x-order: 2
-        grid:
+        isGatewayDevice:
           type: boolean
-          description: Does the device measure import/export from the grid?
-          x-order: 3
+          description: Is the device the gateway device of the space?
+          x-order: 2
         externalDeviceId:
           type: string
           description: External identifier for the device, useful for data transmission.
